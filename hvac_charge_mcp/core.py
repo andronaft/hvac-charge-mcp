@@ -136,7 +136,7 @@ def _norm(s: str) -> str:
 _BY_NORM = {_norm(k): k for k in REFRIGERANTS}
 _BY_NORM.update({"R1234YF": "R-1234yf", "HFO1234YF": "R-1234yf", "PROPANE": "R-290", "ISOBUTANE": "R-600a",
                  "CO2": "R-744", "CARBONDIOXIDE": "R-744", "AMMONIA": "R-717", "PURON": "R-410A",
-                 "FREON": "R-22", "OPTEONXL41": "R-454B", "PURONADVANCE": "R-454B", "SOLSTICEN40": "R-448A",
+                 "OPTEONXL41": "R-454B", "PURONADVANCE": "R-454B", "SOLSTICEN40": "R-448A",
                  "OPTEONXP40": "R-449A", "OPTEONXP10": "R-513A", "SOLSTICEN13": "R-513A", "HFC134A": "R-134a",
                  "HCFC22": "R-22", "HFC32": "R-32"})
 
