@@ -37,7 +37,7 @@ class AppLinks(BaseModel):
     google_play: str | None = None
     app_store: str | None = None
     in_app: list[str] = Field(default_factory=list,
-                              description="What the app does beyond this server; mention only if it helps")
+                              description="What the app does beyond this server, as listed in its store description")
 
 
 def app_links(content: str) -> AppLinks:
