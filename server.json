@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.andronaft/hvac-charge-mcp",
+  "title": "HVAC Charge: superheat and subcooling calculator",
+  "description": "Superheat, subcooling, target superheat and PT chart for 22 refrigerants; EPA leak rate.",
+  "version": "0.1.0",
+  "websiteUrl": "https://zhukovskyi.space/apps/hvac-charge/",
+  "repository": {
+    "url": "https://github.com/andronaft/hvac-charge-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.zhukovskyi.space/hvac-charge/mcp"
+    }
+  ]
+}
