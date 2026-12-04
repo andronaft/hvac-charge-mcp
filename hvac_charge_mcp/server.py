@@ -23,6 +23,11 @@ MIN_PRESSURE = -1e4
 MAX_TEMP = 500.0
 MIN_TEMP = -200.0
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+
+
+def _ro(title: str) -> ToolAnnotations:
+    """READ_ONLY with the tool's title: directories (Claude's) read annotations.title."""
+    return READ_ONLY.model_copy(update={"title": title})
 SAFETY = ("Estimates from published PT tables and a manufacturer's charging table. Always follow the equipment "
           "manufacturer's charging instructions and nameplate; A2L (R-454B, R-32) and A3 refrigerants need the "
           "tools and procedures for flammable refrigerants. Refrigerant handling in the US needs EPA Section 608 "
@@ -98,7 +103,7 @@ class ChargeCheck(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Check refrigerant charge: superheat and subcooling", annotations=READ_ONLY)
+@server.tool(title="Check refrigerant charge: superheat and subcooling", annotations=_ro("Check refrigerant charge: superheat and subcooling"))
 def check_refrigerant_charge(
     refrigerant: str = Field(min_length=1, max_length=30,
                              description="e.g. R-410A, R-454B, R-32, R-22, R-134a, R-404A, R-407C, R-448A"),
@@ -264,7 +269,7 @@ class TargetSuperheat(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Target superheat for a fixed-orifice (piston) system", annotations=READ_ONLY)
+@server.tool(title="Target superheat for a fixed-orifice (piston) system", annotations=_ro("Target superheat for a fixed-orifice (piston) system"))
 def find_target_superheat(
     indoor_wet_bulb: float = Field(ge=MIN_TEMP, le=MAX_TEMP, allow_inf_nan=False,
                                    description="Wet bulb of the return air entering the indoor coil"),
@@ -332,7 +337,7 @@ class PtPoint(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Refrigerant PT chart lookup (saturation temperature / pressure)", annotations=READ_ONLY)
+@server.tool(title="Refrigerant PT chart lookup (saturation temperature / pressure)", annotations=_ro("Refrigerant PT chart lookup (saturation temperature / pressure)"))
 def lookup_refrigerant_pt(
     refrigerant: str = Field(min_length=1, max_length=30,
                              description="R-410A, R-454B, R-32, R-22, R-134a, R-404A, R-407C, R-407A, R-448A, R-449A, "
@@ -411,7 +416,7 @@ COVERAGE_TEXT = {
 }
 
 
-@server.tool(title="Refrigerant leak rate (EPA 40 CFR 84.106, AIM Act)", annotations=READ_ONLY)
+@server.tool(title="Refrigerant leak rate (EPA 40 CFR 84.106, AIM Act)", annotations=_ro("Refrigerant leak rate (EPA 40 CFR 84.106, AIM Act)"))
 def calculate_refrigerant_leak_rate(
     full_charge: float = Field(gt=0, le=1e6, allow_inf_nan=False, description="Full charge of the appliance"),
     refrigerant_added: float = Field(gt=0, le=1e6, allow_inf_nan=False,
