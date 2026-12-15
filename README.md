@@ -1,5 +1,7 @@
 # hvac-charge-mcp
 
+[![hvac-charge-mcp MCP server](https://glama.ai/mcp/servers/andronaft/hvac-charge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/andronaft/hvac-charge-mcp)
+
 Refrigerant charging math as an MCP server: superheat and subcooling from gauge pressure and line temperature for
 22 refrigerants (R-410A, R-454B, R-32, R-22, R-134a, R-404A, R-407C, R-448A, R-449A, R-1234yf, R-290, R-744…), with
 the dew point for superheat and the bubble point for subcooling on blends with glide; the target superheat of a
@@ -75,6 +77,11 @@ Estimates from published tables, not a substitute for the equipment manufacturer
 nameplate. A2L (R-454B, R-32) and A3 (R-290, R-600a) refrigerants need the tools and procedures for flammable
 refrigerants; in the US refrigerant work needs EPA Section 608 certification. The leak-rate tool is not legal advice
 and does not track an appliance's record history (the app's leak log does).
+
+## Try it on Glama
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/andronaft/hvac-charge-mcp). There you can see its tools and quality score and call them in the browser
+with [MCP Inspector](https://glama.ai/mcp/inspector) before you install anything.
 
 ## Run and test
 
